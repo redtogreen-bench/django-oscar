@@ -15,7 +15,7 @@ DATABASES = {
         "USER": os.environ.get("DATABASE_USER", None),
         "PASSWORD": os.environ.get("DATABASE_PASSWORD", None),
         "HOST": os.environ.get("DATABASE_HOST", ""),
-        "PORT": os.environ.get("DATABASE_PORT", 5432),
+        "PORT": os.environ.get("DATABASE_PORT", "5432"),
     }
 }
 

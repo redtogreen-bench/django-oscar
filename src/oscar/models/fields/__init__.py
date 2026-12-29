@@ -44,13 +44,13 @@ class ExtendedURLField(CharField):
             "form_class": fields.ExtendedURLField,
         }
         defaults.update(kwargs)
-        return super().formfield(**defaults)
+        return super().formfield(**defaults)  # pylint: disable=no-member
 
     def deconstruct(self):
         """
         deconstruct() is needed by Django's migration framework
         """
-        name, path, args, kwargs = super().deconstruct()
+        name, path, args, kwargs = super().deconstruct()  # pylint: disable=no-member
         # We have a default value for max_length; remove it in that case
         if self.max_length == 200:
             del kwargs["max_length"]
@@ -67,7 +67,7 @@ class PositiveDecimalField(DecimalField):
         """
         Return a :py:class:`django.forms.Field` instantiated with a ``min_value`` of 0.
         """
-        return super().formfield(min_value=0)
+        return super().formfield(min_value=0)  # pylint: disable=no-member
 
 
 class UppercaseCharField(CharField):
@@ -77,7 +77,9 @@ class UppercaseCharField(CharField):
     """
 
     def contribute_to_class(self, cls, name, private_only=False, **kwargs):
-        super().contribute_to_class(cls, name, private_only=private_only, **kwargs)
+        super().contribute_to_class(  # pylint: disable=no-member
+            cls, name, private_only=private_only, **kwargs
+        )
         setattr(cls, self.name, Creator(self))
 
     def from_db_value(self, value, *args, **kwargs):
@@ -87,7 +89,7 @@ class UppercaseCharField(CharField):
         """
         Cast the supplied value to uppercase
         """
-        val = super().to_python(value)
+        val = super().to_python(value)  # pylint: disable=no-member
         if isinstance(val, str):
             return val.upper()
         else:
@@ -111,7 +113,9 @@ class NullCharField(CharField):
         super().__init__(*args, **kwargs)
 
     def contribute_to_class(self, cls, name, private_only=False, **kwargs):
-        super().contribute_to_class(cls, name, private_only=private_only, **kwargs)
+        super().contribute_to_class(  # pylint: disable=no-member
+            cls, name, private_only=private_only, **kwargs
+        )
         setattr(cls, self.name, Creator(self))
 
     def from_db_value(self, value, *args, **kwargs):
@@ -120,14 +124,14 @@ class NullCharField(CharField):
         return value if value is not None else ""
 
     def get_prep_value(self, value):
-        prepped = super().get_prep_value(value)
+        prepped = super().get_prep_value(value)  # pylint: disable=no-member
         return prepped if prepped != "" else None
 
     def deconstruct(self):
         """
         deconstruct() is needed by Django's migration framework
         """
-        name, path, args, kwargs = super().deconstruct()
+        name, path, args, kwargs = super().deconstruct()  # pylint: disable=no-member
         del kwargs["null"]
         del kwargs["blank"]
         return name, path, args, kwargs

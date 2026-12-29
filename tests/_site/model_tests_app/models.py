@@ -24,6 +24,7 @@ class BasketOwnerCalledBarry(Condition):
         proxy = True
         app_label = "tests"
 
+    # pylint: disable=unused-argument
     def is_satisfied(self, offer, basket):
         if not basket.owner:
             return False
@@ -62,6 +63,7 @@ class CustomConditionModel(Condition):
         proxy = True
         app_label = "tests"
 
+    # pylint: disable=unused-argument
     def is_satisfied(self, offer, basket):
         return True
 

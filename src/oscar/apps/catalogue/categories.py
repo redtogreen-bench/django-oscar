@@ -24,7 +24,7 @@ def create_from_sequence(bits):
         parents = create_from_sequence(bits[:-1])
         parent, name = parents[-1], bits[-1]
         try:
-            child = parent.get_children().get(name=name)
+            child = Category.objects.get_children(parent).get(name=name)
         except Category.DoesNotExist:
             child = parent.add_child(name=name)
         except Category.MultipleObjectsReturned:

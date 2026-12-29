@@ -57,7 +57,7 @@ ProductTable, CategoryTable, AttributeOptionGroupTable, OptionTable = get_classe
     "dashboard.catalogue.tables",
     ("ProductTable", "CategoryTable", "AttributeOptionGroupTable", "OptionTable"),
 )
-(PopUpWindowCreateMixin, PopUpWindowUpdateMixin, PopUpWindowDeleteMixin) = get_classes(
+PopUpWindowCreateMixin, PopUpWindowUpdateMixin, PopUpWindowDeleteMixin = get_classes(
     "dashboard.views",
     ("PopUpWindowCreateMixin", "PopUpWindowUpdateMixin", "PopUpWindowDeleteMixin"),
 )
@@ -580,11 +580,11 @@ class CategoryListView(SingleTableView):
     context_table_name = "categories"
 
     def get_queryset(self):
-        return Category.get_root_nodes()
+        return Category.objects.get_root_nodes()
 
     def get_context_data(self, *args, **kwargs):
         ctx = super().get_context_data(*args, **kwargs)
-        ctx["child_categories"] = Category.get_root_nodes()
+        ctx["child_categories"] = Category.objects.get_root_nodes()
         return ctx
 
 
@@ -596,18 +596,18 @@ class CategoryDetailListView(SingleTableMixin, generic.DetailView):
     context_table_name = "categories"
 
     def get_table_data(self):
-        return self.object.get_children()
+        return Category.objects.get_children(self.object)
 
     def get_context_data(self, *args, **kwargs):
         ctx = super().get_context_data(*args, **kwargs)
-        ctx["child_categories"] = self.object.get_children()
+        ctx["child_categories"] = Category.objects.get_children(self.object)
         ctx["ancestors"] = self.object.get_ancestors_and_self()
         return ctx
 
 
 class CategoryListMixin(object):
     def get_success_url(self):
-        parent = self.object.get_parent(update=True)
+        parent = Category.objects.get_parent(self.object, update=True)
         if parent is None:
             return reverse("dashboard:catalogue-category-list")
         else:
@@ -664,7 +664,7 @@ class CategoryDeleteView(CategoryListMixin, generic.DeleteView):
 
     def get_context_data(self, *args, **kwargs):
         ctx = super().get_context_data(*args, **kwargs)
-        ctx["parent"] = self.object.get_parent()
+        ctx["parent"] = Category.objects.get_parent(self.object)
         return ctx
 
     def get_success_url(self):

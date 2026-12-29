@@ -16,6 +16,7 @@ class CustomAction(models.Benefit):
         condition.consume_items(offer, basket, ())
         return models.PostOrderAction("Something will happen")
 
+    # pylint: disable=unused-argument
     def apply_deferred(self, basket, order, application):
         return "Something happened"
 

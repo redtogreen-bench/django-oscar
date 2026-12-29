@@ -99,7 +99,7 @@ class VoucherSetForm(forms.ModelForm):
                 "dashboard:voucher-set-detail", kwargs={"pk": self.instance.pk}
             )
             raise forms.ValidationError(
-                mark_safe(
+                mark_safe(  # pylint: disable=mark-safe-interpolation
                     _(
                         "This cannot be used to delete vouchers (currently %s) in this set. "
                         'You can do that on the <a href="%s">detail</a> page.'

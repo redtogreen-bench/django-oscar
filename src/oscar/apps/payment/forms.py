@@ -55,7 +55,7 @@ class BankcardNumberField(forms.CharField):
             if card_type not in self.accepted_cards:
                 raise forms.ValidationError(_("%s cards are not accepted." % card_type))
 
-        return super().clean(value)
+        return super().clean(value)  # pylint: disable=no-member
 
 
 class BankcardMonthWidget(forms.MultiWidget):
@@ -220,7 +220,7 @@ class BankcardCCVField(forms.RegexField):
     def clean(self, value):
         if value is not None:
             value = value.strip()
-        return super().clean(value)
+        return super().clean(value)  # pylint: disable=no-member
 
 
 class BankcardForm(forms.ModelForm):
